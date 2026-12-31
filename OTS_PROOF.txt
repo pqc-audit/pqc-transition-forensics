@@ -1,0 +1,31 @@
+OpenTimestamps Existence Proof - PQC Transition Forensics (2026-12-31)
+======================================================================
+
+Stamped file:   SHA256SUMS.txt
+SHA-256 digest: 6176a7f608d315e27843ec338a34af950bf276f9a02a5d49b72f27040dc09e67
+Detached proof: SHA256SUMS.txt.ots (689 bytes, OpenTimestamps v1)
+
+Transitively anchored files in SHA256SUMS.txt:
+  850e9fd3fde0a804c29f0d3fd6a7f7c4d4bc064bfe673a37841bb2bce0f2d1f7  COMMITMENTS_WAVE1.json
+  35197854f3a152986802f20208d1db511b11a98c159c10d98e925ccce74786ad  LICENSE
+  7afb4fbd4ef98065241c725a8e0ee90bafb47e8463b6925b3b8aca58a01ab697  PQC_Transition_Safety_Containment_Notice_2026.pdf
+  d556cdc8a9f44377483e6c586139e5a38776a3612c7f4966d4ec7277adb1b436  README.md
+  b7fd62ad80baeeb6dcfc2315e41dbceb3e9cc9accd66b1b2d546337be23c62bc  verify_zk_commitments.py
+
+Calendar attestations (3 independent pools):
+  - https://bob.btc.calendar.opentimestamps.org
+    commitment: 6b36ba7cac206dececb6aef6d2d0082eea091a97249c8c6b5fc786f958766cb03e6119b8538546506b1c2be4
+  - https://alice.btc.calendar.opentimestamps.org
+    commitment: 6b36ba7a1d9a6cfb3ebdd0963355bb4c62d007e4456ee39a556b3a4361cf536206e7cd54038a524db6db8314
+  - https://finney.calendar.eternitywall.com
+    commitment: 6b36ba7d5ef39382970420483c2ffeae83268bbf8de0a3be7827cc26e699ee0b995f61b0c62ac3a2874de7b7
+
+Verify & upgrade:
+  shasum -a 256 -c SHA256SUMS.txt
+  ots info SHA256SUMS.txt.ots
+  ots verify SHA256SUMS.txt.ots
+  # Once anchored in Bitcoin (~1-4 hours):
+  ots upgrade SHA256SUMS.txt.ots && ots verify SHA256SUMS.txt.ots
+
+Base64 backup of SHA256SUMS.txt.ots:
+AE9wZW5UaW1lc3RhbXBzAABQcm9vZgC/ieLohOiSlAEIYXan9gjTFeJ4Q+wzijSvlQvydvmgKl1Jty8nBA3AnmfwEIbBbojvlPrUtxrUAcRniicI//AIGcxOmoGRag0I8BDuBP2SCABvwGNFzj86eBQ5CPAgxAwiL8IYzc+9rTtJ+tbFx51MKXol13rh0XaVcQxZejwI8CBdR74QGFy9rKrKMtCVBrU8jMg2eGrSfR+FJ0rvBXPaKAjxBGs2unzwCFOFRlBrHCvkAIPf4w0u+QyOLCtodHRwczovL2JvYi5idGMuY2FsZW5kYXIub3BlbnRpbWVzdGFtcHMub3Jn//AIVUmuJt6ATFII8SDZVR/HgYmHhLdRCcRXv9Evx5yfCI0EBqagynljhTe1oQjwEMpG4HDyIPoII2oqsjauTJAI8CD3jHMUzMIgyW2aLI7841g1jO+k3moh089T+HmUU+MTTwjxIM/j9OxB9am9Gapb+ZSvoDt7CnRTsQSYmjn1idTiWzgSCPAg1ekzPpM3ixP1683e/mQ4TWG0hQjF8npyxKpkxRvc3jgI8QRrNrp68AgDilJNttuDFACD3+MNLvkMji4taHR0cHM6Ly9hbGljZS5idGMuY2FsZW5kYXIub3BlbnRpbWVzdGFtcHMub3Jn8BCecuVDsqEo3/eSJueTggGBCPAgyVGUvSQGKQyinno1U0QXpz1O4059TnMhcIYqlMTfi5QI8CArDd6SRP0Rhq+dslZnjdz06OiRB9teT4DMQyomunUsKQjxIN1k2rR86f7jgiREUBq+tzVsF6f61U/oJR2TeyefD/4QCPEEaza6ffAIxirDoodN57cAg9/jDS75DI4pKGh0dHBzOi8vZmlubmV5LmNhbGVuZGFyLmV0ZXJuaXR5d2FsbC5jb20=

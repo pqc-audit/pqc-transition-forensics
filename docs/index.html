@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>PQC-Audit — Cryptographic Safety Containment &amp; Zero-Knowledge Attestation</title>
+<meta name="description" content="Low-resource structural vulnerabilities across active post-quantum migration targets (FIPS 203, FIPS 204, FIPS 205, hybrids, consensus, 11 libraries) — sealed under information-theoretic zero-knowledge escrow (I = 0).">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="Cryptographic Safety Containment &amp; Zero-Knowledge Corpus Attestation">
+<meta property="og:description" content="148 Lean 4.36 Init theorems, 43 dual-solver SMT2 certificates, and 790 vectors across active PQC migration standards and 11 libraries — publicly verifiable with I = 0 bits leakage.">
+<meta property="og:url" content="https://pqc-audit.github.io/pqc-transition-forensics/">
+<meta property="og:image" content="https://pqc-audit.github.io/pqc-transition-forensics/og-preview.png?v=2">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@FossDT">
+<meta name="twitter:creator" content="@FossDT">
+<meta name="twitter:title" content="Cryptographic Safety Containment &amp; Zero-Knowledge Corpus Attestation">
+<meta name="twitter:description" content="Low-resource structural vulnerabilities across active post-quantum migration targets — verified offline via 104 RFC 3526 Okamoto–Schnorr NIZKs (I = 0 leakage).">
+<meta name="twitter:image" content="https://pqc-audit.github.io/pqc-transition-forensics/og-preview.png?v=2">
+
+<style>
+  :root {
+    --paper: #fafafa;
+    --ink: #141414;
+    --ink-2: #2b2b2b;
+    --ink-3: #5c5c5c;
+    --line: #e2e2e2;
+    --navy: #1b3a6b;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body {
+    background: var(--paper);
+    color: var(--ink-2);
+    font-family: var(--serif);
+    font-size: 17px;
+    line-height: 1.68;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--navy); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+  a:hover { color: var(--ink); }
+  a:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+
+  .sheet { max-width: 50rem; margin: 0 auto; padding: 0 1.35rem 4rem; }
+
+  .top {
+    font-family: var(--sans);
+    display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.75rem 1.25rem;
+    padding: 1.35rem 0 0.9rem;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 2.3rem;
+    font-size: 13px;
+  }
+  .top .name { font-weight: 600; color: var(--ink); letter-spacing: 0.01em; text-decoration: none; }
+  .top nav { display: flex; flex-wrap: wrap; gap: 0.95rem; }
+  .top nav a { font-size: 13px; }
+
+  h1 {
+    font-weight: 400;
+    font-size: clamp(1.52rem, 3.6vw, 2.05rem);
+    line-height: 1.27;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin-bottom: 0.85rem;
+    text-wrap: balance;
+  }
+  .lede {
+    font-size: 1.02rem;
+    color: var(--ink-3);
+    margin-bottom: 2.3rem;
+    max-width: 68ch;
+    text-wrap: pretty;
+  }
+
+  section { margin-bottom: 2.45rem; }
+  section > :last-child { margin-bottom: 0; }
+  h2 {
+    font-weight: 600;
+    font-family: var(--sans);
+    font-size: 1.02rem;
+    letter-spacing: -0.005em;
+    color: var(--ink);
+    line-height: 1.38;
+    padding-top: 1.45rem;
+    margin-bottom: 0.9rem;
+    border-top: 1px solid var(--line);
+    text-wrap: balance;
+  }
+  p { margin-bottom: 0.95rem; max-width: 72ch; text-wrap: pretty; }
+  ol.reg { margin: 0 0 0.95rem 1.25rem; }
+  ol.reg li { margin-bottom: 0.68rem; max-width: 72ch; padding-left: 0.25rem; text-wrap: pretty; }
+  ol.reg li::marker { color: var(--ink-3); }
+  code, .fname { font-family: var(--mono); font-size: 0.84em; }
+
+  .cmd {
+    background: #fff;
+    border: 1px solid var(--line);
+    padding: 0.9rem 1.1rem;
+    margin: 1rem 0 1.15rem;
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.85;
+    overflow-x: auto;
+    white-space: pre;
+  }
+  .cmd .ps { color: var(--ink-3); user-select: none; }
+  .specimen {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--ink-3);
+    line-height: 1.7;
+    border-left: 2px solid var(--navy);
+    padding-left: 0.85rem;
+    margin: 1.05rem 0 0.4rem;
+    overflow-wrap: anywhere;
+  }
+
+  .tbl-wrap { overflow-x: auto; margin: 1.05rem 0 1.1rem; }
+  table { border-collapse: collapse; width: 100%; font-family: var(--sans); font-size: 12.5px; line-height: 1.52; }
+  th, td { text-align: left; padding: 0.58rem 0.95rem 0.58rem 0; border-top: 1px solid var(--line); vertical-align: top; }
+  th:last-child, td:last-child { padding-right: 0; }
+  thead th {
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    font-weight: 600;
+    border-top: none;
+    padding-top: 0.1rem;
+    padding-bottom: 0.6rem;
+  }
+  tbody tr:last-child td { border-bottom: 1px solid var(--line); }
+
+  table.t1 th:nth-child(1), table.t1 td:nth-child(1) { width: 18%; }
+  table.t1 th:nth-child(2), table.t1 td:nth-child(2) { width: 26%; }
+  table.t1 th:nth-child(3), table.t1 td:nth-child(3) { width: 17%; }
+  table.t1 th:nth-child(4), table.t1 td:nth-child(4) { width: 39%; }
+  td.surf { font-weight: 600; color: var(--ink); }
+  td.std b { color: var(--ink); font-weight: 600; }
+  td.proof { font-family: var(--mono); font-size: 11px; color: var(--ink-2); }
+
+  td.dom, td.num { font-family: var(--mono); font-size: 11.5px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  td.hash { font-family: var(--mono); font-size: 10.5px; line-height: 1.65; overflow-wrap: anywhere; word-break: break-all; color: var(--ink-2); min-width: 15rem; }
+
+  footer { margin-top: 2.9rem; border-top: 1px solid var(--line); padding-top: 1.15rem; }
+  footer p { font-family: var(--sans); font-size: 12.5px; color: var(--ink-3); margin-bottom: 0.5rem; max-width: none; }
+
+  @media (max-width: 560px) {
+    td.hash { min-width: 11rem; }
+    th, td { padding-right: 0.7rem; }
+  }
+  @media print {
+    body { background: #fff; }
+    .sheet { max-width: none; }
+    a { color: var(--ink); }
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <div class="top">
+    <a class="name" href="https://github.com/pqc-audit/pqc-transition-forensics">PQC-Audit — Transition Forensics</a>
+    <nav>
+      <a href="https://github.com/pqc-audit/pqc-transition-forensics/blob/main/PQC_Transition_Safety_Containment_Notice_2026.pdf">Notice PDF</a>
+      <a href="https://github.com/pqc-audit/pqc-transition-forensics/blob/main/COMMITMENTS_WAVE1.json">Commitments</a>
+      <a href="https://github.com/pqc-audit/pqc-transition-forensics/blob/main/verify_zk_commitments.py">Verifier</a>
+      <a href="https://github.com/pqc-audit/pqc-transition-forensics/blob/main/OTS_PROOF.txt">OTS Proof</a>
+      <a href="https://github.com/pqc-audit/pqc-transition-forensics">GitHub</a>
+      <a href="https://x.com/FossDT">@FossDT</a>
+    </nav>
+  </div>
+
+  <h1>Urgent Cryptographic Safety Containment, Zero-Knowledge Corpus Attestation, and Coordinated Disclosure Governance Notice</h1>
+  <p class="lede">Low-resource structural vulnerabilities across active post-quantum migration targets — contained under dual post-quantum and information-theoretic zero-knowledge escrow, publicly verifiable offline with zero bits of content leakage. December 31, 2026.</p>
+
+  <section id="mandate">
+    <h2>1. Immediate Critical-Infrastructure Risk &amp; Safety-Containment Mandate</h2>
+    <p>Following the December 30, 2026 joint five-agency cyber-defense advisory (NSA, NIST, CISA, ODNI, ONCD) and allied national warnings (NCSC) declaring that low-resource algorithmic threats to deployed public-key cryptography are no longer a distant post-2030 quantum contingency and ordering immediate migration off pairing-based curves (BLS12-381, BN254) and &lt; 384-bit classical primitives (P-256, Ed25519), global TLS transport, root PKI, sovereign authentication, and decentralized consensus infrastructure have entered an emergency transition onto post-quantum replacement stacks.</p>
+    <p>Executing an emergency global stampede onto unhardened destination stacks creates an acute systemic failure mode if the replacement lifeboats themselves fail under trivial-resource inputs. Despite the December 2 and December 5, 2026 coordinated assurances that internal frontier-model evaluations <i>"do not affect NIST's post-quantum cryptography standards"</i> — accompanied by compressed H1-2027 cutover schedules and broad restrictions on external model-assisted research — offline four-layer formal verification (Lean 4.36.0 <span class="fname">Init</span>, Z3 4.15.4, Bitwuzla 0.11.0, exact-integer C11) across the active replacement surface and 11 unmodified production libraries uncovered <b>systemic, near-zero-resource specification-boundary, wire-validation, hybrid transcript-binding, recursive pairing-reimport, consensus-slashing, and execution-time side-channel vulnerabilities across full production parameter sets</b> — including reproducible validation omissions and side-channel execution leaks inside publicly released post-quantum reference implementations from commercial AI laboratories.</p>
+    <p>Because uncontrolled public release of actionable vectors while critical infrastructure is mid-cutover would expose unpatched deployments to immediate operational compromise, all concrete defect coordinates, per-library mappings, and synthesis methods are strictly contained under dual post-quantum (HMAC-SHA256) and information-theoretic Zero-Knowledge (RFC 3526 Okamoto–Schnorr NIZK) escrow.</p>
+  </section>
+
+  <section id="surfaces">
+    <h2>2. Audited Critical-Infrastructure Surfaces &amp; Contained Risk Envelope</h2>
+    <p>Table 1 summarizes the six audited transition surfaces, machine-checked proof counts in the sealed corpus, and contained risk classes. Concrete equations, parameter coordinates, function symbols, object offsets, and per-library assignments remain withheld until coordinated upstream remediation is complete.</p>
+    <div class="tbl-wrap">
+      <table class="t1">
+        <thead>
+          <tr>
+            <th>Transition Surface</th>
+            <th>Audited Standards &amp; Ecosystem Scope</th>
+            <th>Machine-Checked Proofs</th>
+            <th>Contained Systemic Risk &amp; Hardening Scope (Vectors Withheld)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="surf">Universal Algebraic Law</td>
+            <td class="std">Cross-domain <b>wire-to-algebra projection</b>, combiner, and range invariants</td>
+            <td class="proof">6 Lean 4 Init theorems (1 converse rej.)</td>
+            <td>Necessary-and-sufficient (iff) mathematical equivalence unifying all six transition failure classes and certifying simultaneous closure.</td>
+          </tr>
+          <tr>
+            <td class="surf">Primary KEMs &amp; Hybrid Wrappers</td>
+            <td class="std"><b>FIPS 203 (ML-KEM)</b>, IETF TLS 1.3 / CFRG hybrids, 7 production KEM stacks</td>
+            <td class="proof">36 Lean 4 Init, 6 dual-SMT2, 4 conv. rej.</td>
+            <td>Low-resource hybrid combiner binding breaks, universal boundary-input acceptance across all audited stacks, cross-library splits, and register leaks; formally closed.</td>
+          </tr>
+          <tr>
+            <td class="surf">Lattice &amp; Composite Signatures</td>
+            <td class="std"><b>FIPS 204 (ML-DSA)</b>, auxiliary modes, Composite drafts, 5 stacks (incl. commercial-lab PQC code)</td>
+            <td class="proof">33 Lean 4 Init, 11 dual-SMT2, 3 conv. rej.</td>
+            <td>Universal boundary-input acceptance across all 5 stacks, reproducible execution-time side-channel leaks in published commercial-lab PQC reference code, mode-framing collisions, and API parameter flaws.</td>
+          </tr>
+          <tr>
+            <td class="surf">Hash Signatures &amp; Classical Splits</td>
+            <td class="std"><b>FIPS 205 (SLH-DSA, 12 sets)</b>, stateful hash candidates, 24 classical curves, 7 classical stacks</td>
+            <td class="proof">27 Lean 4 Init, 7 dual-SMT2, 2 conv. rej.</td>
+            <td>Systemic key-lifecycle validation and structural parameter-boundary defects, multi-library classical consensus splits, and cap-free refutation of blanket &lt; 384-bit deprecation ordering.</td>
+          </tr>
+          <tr>
+            <td class="surf">Consensus &amp; Proof Aggregation</td>
+            <td class="std">Ethereum <b>EIP-8558/8560</b>, recursive STARK/SNARK fields, Bitcoin UTXO proposals</td>
+            <td class="proof">28 Lean 4 Init, 11 dual-SMT2, 3 conv. rej.</td>
+            <td>Accountable-safety dilution paired with slashing suspension, gossip overflow forcing recursive pairing/field re-imports, and UTXO throughput/tweak obstructions; formally closed.</td>
+          </tr>
+          <tr>
+            <td class="surf">Backup &amp; Additional PQC Families</td>
+            <td class="std"><b>NIST Round-4</b> and additional PQC KEM and signature families (10 families)</td>
+            <td class="proof">18 Lean 4 Init, 8 dual-SMT2, 3 conv. rej.</td>
+            <td>Encoding-canonicality, key-binding, compiled-binary constant-time, and static-key reuse vulnerabilities across 10 backup and additional post-quantum families; classified and hardened.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Corpus total across full production parameter sets: <b>148</b> constructive Lean 4.36.0 (<span class="fname">import Init</span> only, <span class="fname">leanchecker --fresh</span>, zero <span class="fname">Classical.choice</span> or <span class="fname">sorryAx</span>) theorems, <b>16</b> kernel-rejected converse obligations, <b>43</b> dual-solver <span class="fname">QF_BV</span> certificates (Z3 4.15.4 ≡ Bitwuzla 0.11.0), <b>5</b> standalone exact-integer C11 verifiers, a cap-free curve/quotient auditor (24 curves, 120 auxiliary orders), and <b>790</b> conformance vectors across <b>11</b> unmodified open-source libraries.</p>
+  </section>
+
+  <section id="verification">
+    <h2>3. One-Command Public Zero-Knowledge Verification (I = 0 Leakage)</h2>
+    <p>Any cryptographer, standards working group, or security engineer can verify today — offline, using only the Python 3 standard library — that all 6 sealed disclosure bundles and all 94 individual formal-proof and conformance-vector artifacts genuinely exist in fixed, algebraically consistent form while obtaining <b>strictly zero Shannon bits</b> (I = 0, unconditionally hiding even against unbounded quantum computers) of vulnerability content:</p>
+    <div class="cmd"><span class="ps">$ </span>python3 verify_zk_commitments.py
+<span class="ps">$ </span>shasum -a 256 -c SHA256SUMS.txt</div>
+    <ol class="reg">
+      <li><b>Nothing-Up-My-Sleeve RFC 3526 2048-Bit Safe-Prime Subgroup:</b> Recomputes safe-prime parameters and the deterministic <span class="fname">SHAKE256</span> generator (provably unknown discrete logarithm) and verifies prime-order subgroup membership across all 104 Pedersen commitments.</li>
+      <li><b>104/104 Fiat–Shamir SHA3-256 Okamoto–Schnorr Non-Interactive Zero-Knowledge Proofs:</b> Mathematically proves possession of valid opening witnesses for all 6 master bundles, 94 pairwise-distinct individual formal/empirical artifacts, and 4 suite aggregates — ruling out placeholder strings while preserving perfect HVZK zero-knowledge.</li>
+      <li><b>4/4 Homomorphic Suite-Partition Equations:</b> Certifies algebraic partition consistency across the sealed corpus and enables <b>granular single-artifact selective opening</b> to individual upstream library maintainers without exposing sibling findings.</li>
+    </ol>
+    <div class="specimen">ALL_ZERO_KNOWLEDGE_ATTESTATIONS_VERIFIED=PASS (total_nizks=104, shannon_leakage_bits=0)</div>
+  </section>
+
+  <section id="commitments">
+    <h2>4. Dual Post-Quantum HMAC-SHA256 Master Commitments (2026-12-31)</h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>Domain Tag</th><th>Committed Bundle</th><th>Files</th><th>Post-Quantum Blinded Commitment (HMAC-SHA256)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="dom">PQC-TF-2026-B1</td><td>Complete Companion Monograph (35-p. PDF)</td><td class="num">1</td><td class="hash">78cebf7992684c617ff1d6f8ac6f5ecc5b1d27a0adf09f62d2acb0868f7bc5f4</td></tr>
+          <tr><td class="dom">PQC-TF-2026-B2</td><td>Verification Archive Master Manifest</td><td class="num">122</td><td class="hash">a5907ddfc8677407959e2bb252359690d8ac9ff871a6634730259ffcba0f7557</td></tr>
+          <tr><td class="dom">PQC-TF-2026-B3</td><td>Constructive Lean 4.36.0 Proof Suite (148+16)</td><td class="num">22</td><td class="hash">2321006be52f2baf41817f82a3c33c301e1db5f2de67f42ce5b33a35bcbbf23b</td></tr>
+          <tr><td class="dom">PQC-TF-2026-B4</td><td>Dual-Solver QF_BV SMT-LIB2 Suite</td><td class="num">43</td><td class="hash">6f866e3eb94282c82e9001e1d2ffcd05b617849abf43b0d380b83763551c6438</td></tr>
+          <tr><td class="dom">PQC-TF-2026-B5</td><td>Standalone Exact-Integer C11 &amp; Auditor</td><td class="num">8</td><td class="hash">4fe2d29d77df966531dc3c82766ea1135e5f2a9960e7d4dfdbbec4e679cffaba</td></tr>
+          <tr><td class="dom">PQC-TF-2026-B6</td><td>Empirical 11-Library Vectors &amp; KAT Suite</td><td class="num">21</td><td class="hash">b1eb508bd6beb980da8e2fc9410892bafcf4c80dbe06ec6b000c7c433d1996cf</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="governance">
+    <h2>5. Safeguard Continuity and Open Academic Participation</h2>
+    <ol class="reg">
+      <li><b>Continuity of the December 2026 High-Security Safeguard Standard.</b> In seamless continuation of the rigorous cryptographic containment, tiered-disclosure, and controlled-access safeguard framework established on December 2 and December 5, 2026 and reinforced by the December 30, 2026 critical-infrastructure advisories, pre-remediation witness opening is conducted under strict operational-security controls. Upstream open-source maintainers and public standards bodies (NIST, IETF/CFRG, Ethereum, Bitcoin) are prioritized for component-scoped remediation packages via selective single-artifact opening. Institutional and commercial organizations seeking controlled pre-release review are onboarded individually once baseline trustworthiness, operational-integrity, and internal security-review criteria have been satisfied alongside upstream patch stabilization.</li>
+      <li><b>Open Academic and Independent Research Participation.</b> Safeguarding global cryptographic infrastructure during an emergency transition benefits directly from independent scientific expertise. Academic cryptographers, university research groups, and vetted independent security researchers are cordially invited to join this initiative — both to inspect the formal verification corpus under coordinated safety safeguards and to participate in shaping the ongoing research roadmap, remediation validation, and downstream release governance of current and subsequent findings.</li>
+    </ol>
+  </section>
+
+  <footer>
+    <p>Author: <a href="https://github.com/DT-Foss">David Tom Foss</a> (Independent Cryptography Researcher, Germany) · Contact: <a href="https://x.com/FossDT">@FossDT</a> · December 31, 2026</p>
+    <p>License: <a href="https://github.com/pqc-audit/pqc-transition-forensics/blob/main/LICENSE">PolyForm-Noncommercial-1.0.0</a> · Timestamp: <a href="https://github.com/pqc-audit/pqc-transition-forensics/blob/main/SHA256SUMS.txt.ots">SHA256SUMS.txt.ots</a> (<a href="https://github.com/pqc-audit/pqc-transition-forensics/blob/main/OTS_PROOF.txt">OpenTimestamps proof</a>) · Notice PDF SHA-256: <span class="fname">7afb4fbd4ef98065241c725a8e0ee90bafb47e8463b6925b3b8aca58a01ab697</span></p>
+    <p>Published privately as independent, non-commercial cryptographic safety research in Germany (Art. 5 Abs. 3 Satz 1 GG; December 31, 2026), with no corporate affiliation.</p>
+  </footer>
+
+</div>
+</body>
+</html>
